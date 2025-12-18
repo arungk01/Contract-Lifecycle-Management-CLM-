@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: workflow-service
+
+  datasource:
+    url: jdbc:mysql://mysql:3306/workflowdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+    hibernate:
+      ddl-auto: update
+
+server:
+  port: 8083
+  
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discovery-server:8761/eureka
+
+camunda:
+  bpm:
+    database:
+      type: mysql
+      schema-update: true
+    job-execution:
+      enabled: true
+
+    

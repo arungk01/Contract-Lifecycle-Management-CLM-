@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  targetNamespace="http://clm.workflow">
+
+  <bpmn:process id="ContractApprovalProcess" isExecutable="true">
+
+    <bpmn:startEvent id="Start" name="Draft"/>
+    <bpmn:userTask id="Review" name="Review Contract"/>
+    <bpmn:exclusiveGateway id="Decision"/>
+    <bpmn:endEvent id="Approved" name="Approved"/>
+    <bpmn:endEvent id="Rejected" name="Rejected"/>
+
+    <bpmn:sequenceFlow sourceRef="Start" targetRef="Review"/>
+    <bpmn:sequenceFlow sourceRef="Review" targetRef="Decision"/>
+
+    <bpmn:sequenceFlow sourceRef="Decision" targetRef="Approved">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${approved}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+
+    <bpmn:sequenceFlow sourceRef="Decision" targetRef="Rejected">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${!approved}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+
+  </bpmn:process>
+</bpmn:definitions>

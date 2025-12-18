@@ -1,0 +1,6 @@
+com\clm\contract\ContractServiceApplication.class
+com\clm\contract\service\ContractService.class
+com\clm\contract\entity\Contract.class
+com\clm\contract\exception\GlobalExceptionHandler.class
+com\clm\contract\controller\ContractController.class
+com\clm\contract\repository\ContractRepository.class

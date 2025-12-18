@@ -1,0 +1,4 @@
+com\clm\audit\AuditServiceApplication.class
+com\clm\audit\repository\AuditRepository.class
+com\clm\audit\entity\AuditLog.class
+com\clm\audit\controller\AuditController.class
